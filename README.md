@@ -1,68 +1,41 @@
-# Ticketing_system
-A ticket management system is a common software application used to track and manage support requests, issues, or tasks.  it is user-friendly and accessible across different programming languages....
+# Ticket Management System (SQL Server / T-SQL)
 
+A relational database design and analytical SQL query suite (`Ticket_Management`) for tracking support tickets, user roles, permissions, comments, and full audit history.
 
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+## Files
 
-This README provides an overview of SQL queries and concepts in a simple and easy-to-understand language. SQL is a language used to interact with databases, and we'll explore some common queries and concepts here.
+| File | Description |
+| :--- | :--- |
+| `Creation_of_tickets.sql` | DDL script creating the `Ticket_Management` database and 9 normalized tables |
+| `Insertion_ofTickets.sql` | Sample seed data scripts for testing |
+| `Queries_for_ticketing_system.sql` | Operational & analytical queries (joins, CTEs, filters, status updates) |
+| `Overviewofthe ticketmanagementapplication` | Application overview notes |
 
-################################################### Table of ContentsB ##############################################
+## Database Schema
 
-1. **Basic Queries**
-    - Retrieving data from tables.
-2. **Joins**
-    - Combining data from multiple tables.
-3. **NULL Values**
-    - Understanding and handling missing data.
-4. **Sample Queries**
-    - Practical examples using SQL queries.
-5. **Readme**
-    - You are here!!!!!!!!!!!!!!!!
+- **`Users`** — User credentials and contact metadata (`UserID` PK)
+- **`Tickets`** — Title, description, status, priority, creator/assignee foreign keys, timestamps
+- **`Comments`** — Discussion comments linked to `Tickets` and `Users`
+- **`TicketCategories`** — Ticket categorization lookup
+- **`TicketHistory`** — Audit trail tracking `FieldName`, `OldValue`, `NewValue`, `ModificationDate`, `ModifiedBy`
+- **`UserRoles`**, **`Permissions`**, **`RolePermission`**, **`UserRolesToUser`** — Role-Based Access Control (RBAC) mapping tables
 
-Basic Queries======================================================================================
+## Query Index (`Queries_for_ticketing_system.sql`)
 
-You can use SQL to get data from a table. For example:
+- **Operations:** Open tickets, high-priority tickets, unassigned tickets, tickets updated in last 24 hours, status updates, comment inserts
+- **Search & Filtering:** Keyword search with `LIKE`, tickets by creator/assignee, comments per ticket
+- **Joins & RBAC:** Users with roles (`LEFT JOIN`, `INNER JOIN`, `FULL OUTER JOIN`), permissions per role, users with no roles or no comments
+- **Audit & Analytics:** Ticket modification history (`RIGHT JOIN`), status distribution (`GROUP BY`), average comments per ticket (CTE)
 
-```sql
-SELECT Name, Age FROM People;
-```
+## Getting Started
 
-This query retrieves names and ages from the "People" table.
+1. Run `Creation_of_tickets.sql` in SQL Server Management Studio (SSMS) or Azure Data Studio.
+2. Run `Insertion_ofTickets.sql` to populate sample data.
+3. Execute queries from `Queries_for_ticketing_system.sql` as needed.
 
- JOINS=============================================================================================
-Joining tables allows you to combine data. Here's how you can join the "Users" and "Roles" tables:
+## Author
 
-```sql
-SELECT U.Username, R.RoleName
-FROM Users U
-JOIN Roles R ON U.RoleID = R.RoleID;
-```
-
-This query lists users with their corresponding roles.
-
- Handle Missing Data=================================================================================
-
-NULL values represent missing or unknown data. For instance, you can find tickets without an assignee:
-
-```sql
-SELECT Title
-FROM Tickets
-WHERE AssigneeID IS NULL;
-```
-
-Sample Queries=======================================================================================
-
-Here are some practical queries:
-
-- List all open issues.
-- Count issues by priority.
-- Find comments with missing commenters.
-- Update the assignee of a specific ticket.
-- Calculate the average comment count per ticket.
-
-Feel free to explore these examples and adapt them to your needs.
-Conclusion
-
-SQL is a powerful tool for working with databases. These basic queries, joins, and handling NULL values are fundamental concepts that can help you retrieve and manipulate data effectively.
-
-Remember that SQL can be more complex for advanced tasks, but this README should give you a good starting point for understanding the basics.
+**Shivangi Mishra** — Senior Data Engineer
+- Portfolio: [shivangim12.github.io](https://shivangim12.github.io)
+- LinkedIn: [linkedin.com/in/ShivangiM15](https://linkedin.com/in/ShivangiM15)
+- Email: shivangi96mishraspn@gmail.com
